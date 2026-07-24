@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tavola — Reservations & Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">tavo<span>la</span></div>
+    <div class="navlinks">
+      <a href="#restaurants">Restaurants</a>
+      <a href="#events">Events</a>
+      <a href="#about">About</a>
+    </div>
+    <button class="navcta" onclick="openModal()">Reserve</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Tables & tickets, tonight</div>
+      <h1>Find the table<br><em>worth the wait.</em></h1>
+      <p>Browse the city's highest-rated dining rooms, book a seat in seconds, and catch the pop-up events happening around them.</p>
+      <div class="btnrow">
+        <button class="btn btn-primary" onclick="document.getElementById('restaurants').scrollIntoView()">Browse restaurants</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('events').scrollIntoView()">See events</button>
+      </div>
+    </div>
+    <div class="stub">
+      <h3>Tonight's table</h3>
+      <div class="stub-row"><span>Venue</span><b id="stub-venue">Casa Ember</b></div>
+      <div class="stub-row"><span>Party</span><b>2 guests</b></div>
+      <div class="stub-row"><span>Time</span><b>7:30 PM</b></div>
+      <div class="stub-row"><span>Rating</span><b id="stub-rating">4.9 / 5</b></div>
+      <div class="stub-row"><span>Status</span><b style="color:#8A9A82">Confirmed</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="restaurants">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">The list</div>
+        <h2>Restaurants, ranked by rating</h2>
+      </div>
+      <div class="sec-sub">Sort and filter to find tonight's spot. Ratings are out of 5.</div>
+    </div>
+
+    <div class="filters">
+      <select id="sortSelect" onchange="renderRestaurants()">
+        <option value="rating-desc">Highest rated</option>
+        <option value="rating-asc">Lowest rated</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+      <select id="cuisineSelect" onchange="renderRestaurants()">
+        <option value="all">All cuisines</option>
+      </select>
+      <input type="number" id="budgetInput" class="budget-input" min="0" step="50" placeholder="My budget (₱)" oninput="renderRestaurants()">
+      <input type="text" id="searchInput" placeholder="Search restaurants…" oninput="renderRestaurants()">
+    </div>
+
+    <div class="grid" id="restaurantGrid"></div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Happening soon</div>
+        <h2>Upcoming events</h2>
+      </div>
+      <div class="sec-sub">Chef pop-ups, tastings, and supper clubs.</div>
+    </div>
+
+    <div class="note">
+      <b>About these posters:</b> restaurant photos above are real images. Event posters below are still unique artwork generated live in code from each event's name and date — a placeholder until real event photography or an image-generation API is connected.
+    </div>
+
+    <div class="events-scroll" id="eventGrid"></div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Tavola — a front-end concept. No real reservations are made.
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
